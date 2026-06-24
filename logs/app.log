@@ -1,0 +1,45 @@
+2026-06-24 15:38:16,932 | INFO | SmartEnterpriseBot | User 1 sent message: give me biggan details?
+2026-06-24 15:38:17,721 | INFO | SmartEnterpriseBot | Created new conversation 2 for user 1
+2026-06-24 15:38:18,476 | INFO | SmartEnterpriseBot | User message saved in conversation 2
+2026-06-24 15:38:19,771 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:38:19,852 | INFO | SmartEnterpriseBot | Router classified query as: [SECURITY_ALERT]
+2026-06-24 15:38:19,855 | INFO | SmartEnterpriseBot | Routing to Security Agent
+2026-06-24 15:38:21,193 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:38:22,279 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 2
+2026-06-24 15:38:22,284 | INFO | SmartEnterpriseBot | Conversation 2 processed successfully
+2026-06-24 15:39:35,274 | INFO | SmartEnterpriseBot | User 1 sent message: give me goml timetable and benefits!!!
+2026-06-24 15:39:36,029 | INFO | SmartEnterpriseBot | Created new conversation 3 for user 1
+2026-06-24 15:39:37,401 | INFO | SmartEnterpriseBot | User message saved in conversation 3
+2026-06-24 15:39:37,780 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:39:37,785 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-24 15:39:37,789 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-24 15:39:39,874 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:39:41,804 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 3
+2026-06-24 15:39:41,806 | INFO | SmartEnterpriseBot | Conversation 3 processed successfully
+2026-06-24 15:40:52,971 | INFO | SmartEnterpriseBot | User 1 sent message: give me goml timetable and benefits!!!
+2026-06-24 15:40:53,950 | INFO | SmartEnterpriseBot | Created new conversation 4 for user 1
+2026-06-24 15:40:55,089 | INFO | SmartEnterpriseBot | User message saved in conversation 4
+2026-06-24 15:40:55,405 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:40:55,414 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-24 15:40:55,425 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-24 15:40:56,549 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:40:57,529 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 4
+2026-06-24 15:40:57,532 | INFO | SmartEnterpriseBot | Conversation 4 processed successfully
+2026-06-24 15:41:15,559 | INFO | SmartEnterpriseBot | User 1 sent message: give me goml timetable and benefits!!!
+2026-06-24 15:41:16,636 | INFO | SmartEnterpriseBot | Created new conversation 5 for user 1
+2026-06-24 15:41:17,526 | INFO | SmartEnterpriseBot | User message saved in conversation 5
+2026-06-24 15:41:17,959 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:41:17,961 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-24 15:41:17,962 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-24 15:41:19,449 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:41:20,431 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 5
+2026-06-24 15:41:20,434 | INFO | SmartEnterpriseBot | Conversation 5 processed successfully
+2026-06-24 15:48:24,595 | INFO | SmartEnterpriseBot | User 1 sent message: give me goml timetable and benefits!!!
+2026-06-24 15:48:25,401 | INFO | SmartEnterpriseBot | Created new conversation 6 for user 1
+2026-06-24 15:48:26,199 | INFO | SmartEnterpriseBot | User message saved in conversation 6
+2026-06-24 15:48:27,725 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:48:27,829 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-24 15:48:27,835 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-24 15:48:29,347 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 15:48:30,340 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 6
+2026-06-24 15:48:30,341 | INFO | SmartEnterpriseBot | Conversation 6 processed successfully

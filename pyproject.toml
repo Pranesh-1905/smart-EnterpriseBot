@@ -1,0 +1,20 @@
+[project]
+name = "smartenterprisebot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "sqlalchemy",
+    "passlib",
+    "argon2-cffi",
+    "starlette",
+    "uvicorn",
+    "python-dotenv",
+    "python-jose[cryptography]",
+    "email-validator",
+    "psycopg2",
+    "groq",
+    "pydantic_settings",
+]

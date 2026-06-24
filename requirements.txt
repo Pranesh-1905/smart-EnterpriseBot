@@ -1,0 +1,9 @@
+fastapi
+sqlalchemy
+passlib
+argon2-cffi
+starlette
+uvicorn
+python-dotenv
+python-jose[cryptography]
+email-validator
