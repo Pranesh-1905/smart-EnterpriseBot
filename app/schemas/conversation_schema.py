@@ -7,10 +7,14 @@ class ConversationCreate(BaseModel):
 
 
 class ConversationResponse(BaseModel):
-    id: int
+    id: str
     user_id: int
     title: str
     created_at: datetime
 
     class Config:
         from_attributes = True
+
+
+class UpdateSessionTitleRequest(BaseModel):
+    title: str

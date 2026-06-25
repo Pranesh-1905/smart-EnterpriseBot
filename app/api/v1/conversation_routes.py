@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -6,7 +6,8 @@ from app.core.security import get_current_user
 
 from app.schemas.conversation_schema import (
     ConversationCreate,
-    ConversationResponse
+    ConversationResponse,
+    UpdateSessionTitleRequest
 )
 
 from app.schemas.message_schema import MessageResponse
@@ -36,15 +37,41 @@ def get_conversations(
 
 
 @router.get(
-    "/{conversation_id}/messages",
+    "/{session_id}/messages",
     response_model=list[MessageResponse]
 )
 def get_messages(
-    conversation_id: int,
+    session_id: str,
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user)
 ):
     return ConversationService.get_chat_history(
         db=db,
-        conversation_id=conversation_id
+        session_id=session_id
     )
+
+
+@router.put(
+    "/{session_id}/title",
+    response_model=ConversationResponse
+)
+def update_title(
+    session_id: str,
+    payload: UpdateSessionTitleRequest,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    try:
+        updated = ConversationService.update_session_title(
+            db=db,
+            session_id=session_id,
+            title=payload.title,
+            user_id=current_user.id
+        )
+        if not updated:
+            raise HTTPException(status_code=404, detail="Conversation not found")
+        return updated
+    except Exception as e:
+        if "Unauthorized" in str(e):
+            raise HTTPException(status_code=403, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))

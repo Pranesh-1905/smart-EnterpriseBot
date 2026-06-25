@@ -43,3 +43,112 @@
 2026-06-24 15:48:29,347 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-06-24 15:48:30,340 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 6
 2026-06-24 15:48:30,341 | INFO | SmartEnterpriseBot | Conversation 6 processed successfully
+2026-06-24 21:33:46,762 | INFO | SmartEnterpriseBot | User 2 sent message: hi who is biggen??
+2026-06-24 21:33:47,686 | INFO | SmartEnterpriseBot | Created new conversation d9b89c8f-d250-4b2f-bc4f-b0d7c1a1a914 for user 2
+2026-06-24 21:33:48,819 | INFO | SmartEnterpriseBot | User message saved in conversation d9b89c8f-d250-4b2f-bc4f-b0d7c1a1a914
+2026-06-24 21:33:49,016 | INFO | SmartEnterpriseBot | Loaded 0 historical messages
+2026-06-24 21:33:51,483 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 21:33:51,555 | INFO | SmartEnterpriseBot | Router classified query as: [SECURITY_ALERT]
+2026-06-24 21:33:51,556 | INFO | SmartEnterpriseBot | Routing to Security Agent
+2026-06-24 21:33:51,558 | ERROR | SmartEnterpriseBot | ChatbotService Error: run_security_agent() got an unexpected keyword argument 'chat_history'
+Traceback (most recent call last):
+  File "D:\GoML\smartEnterpriseBot\app\services\chatbot_service.py", line 98, in process_message
+    response = run_security_agent(
+               ^^^^^^^^^^^^^^^^^^^
+TypeError: run_security_agent() got an unexpected keyword argument 'chat_history'
+2026-06-24 21:34:59,751 | INFO | SmartEnterpriseBot | User 2 sent message: hi who is biggen??
+2026-06-24 21:35:00,958 | INFO | SmartEnterpriseBot | Created new conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb for user 2
+2026-06-24 21:35:01,915 | INFO | SmartEnterpriseBot | User message saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-24 21:35:02,105 | INFO | SmartEnterpriseBot | Loaded 0 historical messages
+2026-06-24 21:35:03,361 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 21:35:03,451 | INFO | SmartEnterpriseBot | Router classified query as: [SECURITY_ALERT]
+2026-06-24 21:35:03,453 | INFO | SmartEnterpriseBot | Routing to Security Agent
+2026-06-24 21:35:04,182 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 21:35:05,408 | INFO | SmartEnterpriseBot | Assistant response saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-24 21:35:05,409 | INFO | SmartEnterpriseBot | Conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb processed successfully
+2026-06-24 21:50:36,832 | INFO | SmartEnterpriseBot | User 2 sent message: hi who are you
+2026-06-24 21:50:38,189 | INFO | SmartEnterpriseBot | User message saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-24 21:50:38,392 | INFO | SmartEnterpriseBot | Loaded 2 historical messages
+2026-06-24 21:50:39,460 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-24 21:50:39,550 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-24 21:50:39,551 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-24 21:50:39,554 | ERROR | SmartEnterpriseBot | ChatbotService Error: run_support_agent() got an unexpected keyword argument 'chat_history'
+Traceback (most recent call last):
+  File "D:\GoML\smartEnterpriseBot\app\services\chatbot_service.py", line 119, in process_message
+    response = run_support_agent(
+               ^^^^^^^^^^^^^^^^^^
+TypeError: run_support_agent() got an unexpected keyword argument 'chat_history'
+2026-06-25 09:55:50,237 | INFO | SmartEnterpriseBot | User 2 sent message: hi who are you
+2026-06-25 09:55:51,519 | INFO | SmartEnterpriseBot | User message saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-25 09:55:51,756 | INFO | SmartEnterpriseBot | Loaded 3 historical messages
+2026-06-25 09:55:52,542 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 0.499461 seconds
+2026-06-25 09:55:53,357 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 09:55:53,502 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 09:55:53,511 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 09:55:53,514 | ERROR | SmartEnterpriseBot | ChatbotService Error: run_support_agent() got an unexpected keyword argument 'chat_history'
+Traceback (most recent call last):
+  File "D:\GoML\smartEnterpriseBot\app\services\chatbot_service.py", line 119, in process_message
+    response = run_support_agent(
+               ^^^^^^^^^^^^^^^^^^
+TypeError: run_support_agent() got an unexpected keyword argument 'chat_history'
+2026-06-25 09:56:07,646 | INFO | SmartEnterpriseBot | User 2 sent message: hi who are you
+2026-06-25 09:56:08,740 | INFO | SmartEnterpriseBot | User message saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-25 09:56:08,924 | INFO | SmartEnterpriseBot | Loaded 4 historical messages
+2026-06-25 09:56:09,478 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 09:56:09,487 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 09:56:09,531 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 09:56:09,563 | ERROR | SmartEnterpriseBot | ChatbotService Error: run_support_agent() got an unexpected keyword argument 'chat_history'
+Traceback (most recent call last):
+  File "D:\GoML\smartEnterpriseBot\app\services\chatbot_service.py", line 119, in process_message
+    response = run_support_agent(
+               ^^^^^^^^^^^^^^^^^^
+TypeError: run_support_agent() got an unexpected keyword argument 'chat_history'
+2026-06-25 09:56:56,977 | INFO | SmartEnterpriseBot | User 2 sent message: hi who are you
+2026-06-25 09:56:58,182 | INFO | SmartEnterpriseBot | User message saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-25 09:56:58,375 | INFO | SmartEnterpriseBot | Loaded 5 historical messages
+2026-06-25 09:56:59,067 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 09:56:59,181 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 09:56:59,186 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 09:56:59,993 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 09:57:00,989 | INFO | SmartEnterpriseBot | Assistant response saved in conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb
+2026-06-25 09:57:00,993 | INFO | SmartEnterpriseBot | Conversation a3feb9f0-d388-424d-8060-cb2cf698cbcb processed successfully
+2026-06-25 10:03:35,447 | INFO | SmartEnterpriseBot | User 2 sent message: give me the office location??
+2026-06-25 10:03:36,676 | INFO | SmartEnterpriseBot | Created new conversation f8e9410e-1e1e-46b9-9ac4-fdbf1939c776 for user 2
+2026-06-25 10:03:38,140 | INFO | SmartEnterpriseBot | User message saved in conversation f8e9410e-1e1e-46b9-9ac4-fdbf1939c776
+2026-06-25 10:03:38,403 | INFO | SmartEnterpriseBot | Loaded 0 historical messages
+2026-06-25 10:03:38,979 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 0.457375 seconds
+2026-06-25 10:03:39,764 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:03:39,866 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 10:03:39,869 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 10:03:40,591 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:03:41,690 | INFO | SmartEnterpriseBot | Assistant response saved in conversation f8e9410e-1e1e-46b9-9ac4-fdbf1939c776
+2026-06-25 10:03:41,694 | INFO | SmartEnterpriseBot | Conversation f8e9410e-1e1e-46b9-9ac4-fdbf1939c776 processed successfully
+2026-06-25 10:08:14,335 | INFO | SmartEnterpriseBot | User 2 sent message: what is the office timings?
+2026-06-25 10:08:15,115 | INFO | SmartEnterpriseBot | Created new conversation f4c20ddf-ae02-4508-9157-c65822938095 for user 2
+2026-06-25 10:08:16,079 | INFO | SmartEnterpriseBot | User message saved in conversation f4c20ddf-ae02-4508-9157-c65822938095
+2026-06-25 10:08:16,274 | INFO | SmartEnterpriseBot | Loaded 0 historical messages
+2026-06-25 10:08:16,673 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:08:16,683 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 10:08:16,686 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 10:08:17,553 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:08:18,491 | INFO | SmartEnterpriseBot | Assistant response saved in conversation f4c20ddf-ae02-4508-9157-c65822938095
+2026-06-25 10:08:18,493 | INFO | SmartEnterpriseBot | Conversation f4c20ddf-ae02-4508-9157-c65822938095 processed successfully
+2026-06-25 10:09:48,945 | INFO | SmartEnterpriseBot | User 2 sent message: tell me about leave policy?
+2026-06-25 10:09:49,692 | INFO | SmartEnterpriseBot | Created new conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f for user 2
+2026-06-25 10:09:51,057 | INFO | SmartEnterpriseBot | User message saved in conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f
+2026-06-25 10:09:51,234 | INFO | SmartEnterpriseBot | Loaded 0 historical messages
+2026-06-25 10:09:51,631 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:09:51,633 | INFO | SmartEnterpriseBot | Router classified query as: [HR_POLICY]
+2026-06-25 10:09:51,634 | INFO | SmartEnterpriseBot | Routing to HR Agent
+2026-06-25 10:09:52,049 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:09:52,988 | INFO | SmartEnterpriseBot | Assistant response saved in conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f
+2026-06-25 10:09:52,992 | INFO | SmartEnterpriseBot | Conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f processed successfully
+2026-06-25 10:11:02,940 | INFO | SmartEnterpriseBot | User 2 sent message: hi who are you
+2026-06-25 10:11:04,034 | INFO | SmartEnterpriseBot | User message saved in conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f
+2026-06-25 10:11:04,214 | INFO | SmartEnterpriseBot | Loaded 2 historical messages
+2026-06-25 10:11:04,727 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:11:04,754 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 10:11:04,767 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 10:11:05,534 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 10:11:06,421 | INFO | SmartEnterpriseBot | Assistant response saved in conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f
+2026-06-25 10:11:06,423 | INFO | SmartEnterpriseBot | Conversation fd580157-9e0b-419b-b00e-3c9ecb71ce6f processed successfully

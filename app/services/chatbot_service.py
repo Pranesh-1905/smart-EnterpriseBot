@@ -16,59 +16,59 @@ class ChatbotService:
         db,
         user_id: int,
         message: str,
-        conversation_id: int | None = None,
+        session_id: str | None = None,
     ):
         try:
             logger.info(f"User {user_id} sent message: {message}")
 
             # Create new conversation if not provided
-            if conversation_id is None:
+            if session_id is None:
                 conversation = ConversationService.create_conversation(
                     db=db,
                     user_id=user_id,
                     title=message[:50] or "New Conversation",
                 )
 
-                conversation_id = conversation.id
+                session_id = conversation.id
 
                 logger.info(
-                    f"Created new conversation {conversation_id} for user {user_id}"
+                    f"Created new conversation {session_id} for user {user_id}"
                 )
 
             else:
                 conversation = ConversationService.get_conversation(
                     db,
-                    conversation_id
+                    session_id
                 )
 
                 if not conversation:
                     logger.error(
-                        f"Conversation {conversation_id} not found"
+                        f"Conversation {session_id} not found"
                     )
                     raise Exception("Conversation not found")
 
                 if conversation.user_id != user_id:
                     logger.warning(
-                        f"User {user_id} attempted access to conversation {conversation_id}"
+                        f"User {user_id} attempted access to conversation {session_id}"
                     )
                     raise Exception("Unauthorized conversation access")
 
             # Save current user message
             ConversationService.save_message(
                 db,
-                conversation_id,
+                session_id,
                 "user",
                 message
             )
 
             logger.info(
-                f"User message saved in conversation {conversation_id}"
+                f"User message saved in conversation {session_id}"
             )
 
             # Get recent chat history
             history = ConversationService.get_recent_messages(
                 db=db,
-                conversation_id=conversation_id,
+                session_id=session_id,
                 limit=10
             )
 
@@ -124,21 +124,21 @@ class ChatbotService:
             # Save assistant response
             ConversationService.save_message(
                 db,
-                conversation_id,
+                session_id,
                 "assistant",
                 response
             )
 
             logger.info(
-                f"Assistant response saved in conversation {conversation_id}"
+                f"Assistant response saved in conversation {session_id}"
             )
 
             logger.info(
-                f"Conversation {conversation_id} processed successfully"
+                f"Conversation {session_id} processed successfully"
             )
 
             return {
-                "conversation_id": conversation_id,
+                "session_id": session_id,
                 "detected_tag": detected_tag,
                 "response": response
             }

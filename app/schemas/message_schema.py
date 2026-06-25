@@ -8,7 +8,7 @@ class MessageCreate(BaseModel):
 
 class MessageResponse(BaseModel):
     id: int
-    conversation_id: int
+    session_id: str
     role: str
     content: str
     created_at: datetime

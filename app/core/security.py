@@ -1,19 +1,14 @@
 from datetime import datetime, timedelta, UTC
-from dotenv import load_dotenv
-import os
-
+from app.config.config import settings
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
 from sqlalchemy.orm import Session
-
 from app.core.database import get_db
 from app.models.user_model import User
 
-load_dotenv()
-
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
+SECRET_KEY = settings.SECRET_KEY
+ALGORITHM = settings.ALGORITHM
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

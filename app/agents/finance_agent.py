@@ -6,17 +6,19 @@ from groq import Groq
 from app.agents.prompts.finance_prompt import FINANCE_SYSTEM_PROMPT
 from app.config.groq_client import client
 
-def run_finance_agent(user_query: str, chat_history: list) -> str:
+def run_finance_agent(user_query: str, chat_history: list | None = None) -> str:
     """
     Finance Agent: Computes mileage and travel allowance claims based on corporate policies.
     Enforces 0.1 temperature and 250 max tokens per configuration table.
     """
+    messages = [{"role": "system", "content": FINANCE_SYSTEM_PROMPT}]
+    if chat_history:
+        messages.extend(chat_history)
+    messages.append({"role": "user", "content": user_query})
+
     completion = client.chat.completions.create(
         model="llama-3.1-8b-instant",  # Highly efficient for numeric/ReAct flow tasks
-        messages=[
-            {"role": "system", "content": FINANCE_SYSTEM_PROMPT},
-            {"role": "user", "content": user_query}
-        ],
+        messages=messages,
         temperature=0.1,   # Fixed low temperature for deterministic mathematical calculations
         top_p=0.2,         # Controls token selection strictly for accuracy
         max_tokens=250     # Standard constraint as specified in the configuration

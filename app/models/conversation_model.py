@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+import uuid
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, JSON
 from sqlalchemy.sql import func
 
 from app.core.database import Base
@@ -7,7 +8,12 @@ from app.core.database import Base
 class Conversation(Base):
     __tablename__ = "conversations"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(
+        String,
+        primary_key=True,
+        index=True,
+        default=lambda: str(uuid.uuid4())
+    )
 
     user_id = Column(
         Integer,
@@ -17,6 +23,12 @@ class Conversation(Base):
 
     title = Column(
         String,
+        nullable=False
+    )
+
+    messages = Column(
+        JSON,
+        default=list,
         nullable=False
     )
 

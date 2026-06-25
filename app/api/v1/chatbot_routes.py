@@ -30,11 +30,35 @@ def chat(
         db=db,
         user_id=current_user.id,
         message=request.message,
-        conversation_id=request.conversation_id,
+        session_id=request.session_id,
     )
 
     return ChatResponse(
-        conversation_id=result["conversation_id"],
+        session_id=result["session_id"],
+        detected_tag=result["detected_tag"],
+        response=result["response"]
+    )
+
+
+@router.post(
+    "/{session_id}",
+    response_model=ChatResponse
+)
+def chat_session(
+    session_id: str,
+    request: ChatRequest,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    result = ChatbotService.process_message(
+        db=db,
+        user_id=current_user.id,
+        message=request.message,
+        session_id=session_id,
+    )
+
+    return ChatResponse(
+        session_id=result["session_id"],
         detected_tag=result["detected_tag"],
         response=result["response"]
     )

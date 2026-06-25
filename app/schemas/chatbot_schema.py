@@ -4,11 +4,11 @@ from pydantic import BaseModel
 
 
 class ChatRequest(BaseModel):
-    conversation_id: Optional[int] = None
+    session_id: Optional[str] = None
     message: str
 
 
 class ChatResponse(BaseModel):
-    conversation_id: int
+    session_id: str
     detected_tag: str
     response: str
