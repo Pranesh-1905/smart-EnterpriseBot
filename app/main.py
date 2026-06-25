@@ -4,10 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import Base, engine
-from app.api.v1.user_routes import router as user_router
-from app.api.v1.auth_routes import router as auth_router
-from app.api.v1.conversation_routes import router as conversation_router
-from app.api.v1.chatbot_routes import router as chatbot_router
+from app.api.v1 import router as v1_router
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
@@ -24,7 +22,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(user_router)
-app.include_router(auth_router)
-app.include_router(conversation_router)
-app.include_router(chatbot_router)
+app.include_router(v1_router, prefix="/api/v1")

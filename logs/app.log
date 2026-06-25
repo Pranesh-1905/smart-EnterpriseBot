@@ -626,3 +626,14 @@ Ragu (Employee ID: unknown) contacted GoML Support, mentioning their love for si
 2026-06-25 21:54:52,797 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-06-25 21:54:53,661 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 4c1d7589-823b-459d-9e31-94147d70d5c6
 2026-06-25 21:54:53,661 | INFO | SmartEnterpriseBot | Conversation 4c1d7589-823b-459d-9e31-94147d70d5c6 processed successfully
+2026-06-25 22:03:13,393 | INFO | SmartEnterpriseBot | User 2 sent message: i need to know about the company location??
+2026-06-25 22:03:13,939 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 22:03:14,761 | INFO | SmartEnterpriseBot | Created new conversation 941e7abd-2b21-447d-bb74-ca3e4bb1cc92 for user 2
+2026-06-25 22:03:15,662 | INFO | SmartEnterpriseBot | User message saved in conversation 941e7abd-2b21-447d-bb74-ca3e4bb1cc92
+2026-06-25 22:03:15,836 | INFO | SmartEnterpriseBot | Generated context summary: ''
+2026-06-25 22:03:16,064 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 22:03:16,066 | INFO | SmartEnterpriseBot | Router classified query as: [GENERAL_SUPPORT]
+2026-06-25 22:03:16,066 | INFO | SmartEnterpriseBot | Routing to Support Agent
+2026-06-25 22:03:16,378 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-25 22:03:17,286 | INFO | SmartEnterpriseBot | Assistant response saved in conversation 941e7abd-2b21-447d-bb74-ca3e4bb1cc92
+2026-06-25 22:03:17,287 | INFO | SmartEnterpriseBot | Conversation 941e7abd-2b21-447d-bb74-ca3e4bb1cc92 processed successfully

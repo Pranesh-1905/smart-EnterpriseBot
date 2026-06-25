@@ -1,10 +1,8 @@
 import logging
 from pathlib import Path
 
-# Project root
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Logs folder
 LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
