@@ -75,3 +75,26 @@ def update_title(
         if "Unauthorized" in str(e):
             raise HTTPException(status_code=403, detail=str(e))
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.delete(
+    "/{session_id}"
+)
+def delete_conversation(
+    session_id: str,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    try:
+        success = ConversationService.delete_session(
+            db=db,
+            session_id=session_id,
+            user_id=current_user.id
+        )
+        if not success:
+            raise HTTPException(status_code=404, detail="Conversation not found")
+        return {"message": "Conversation deleted successfully", "session_id": session_id}
+    except Exception as e:
+        if "Unauthorized" in str(e):
+            raise HTTPException(status_code=403, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e))

@@ -4,6 +4,7 @@
 import os
 from groq import Groq
 from app.agents.prompts.router_prompt import ROUTER_SYSTEM_PROMPT
+from app.config.config import settings
 
 # Initialize the central client using the environment variable
 from app.config.groq_client import client
@@ -13,7 +14,7 @@ def run_router_agent(user_query: str) -> str:
     Uses strict 0.0 temperature and low top_p for accurate few-shot routing.
     """
     completion = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=settings.GROQ_MODEL_ID,
         messages=[
             {"role": "system", "content": ROUTER_SYSTEM_PROMPT},
             {"role": "user", "content": user_query}

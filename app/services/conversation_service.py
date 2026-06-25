@@ -155,3 +155,19 @@ class ConversationService:
         db.commit()
         db.refresh(conversation)
         return conversation
+
+    @staticmethod
+    def delete_session(
+        db: Session,
+        session_id: str,
+        user_id: int
+    ) -> bool:
+        conversation = ConversationService.get_conversation(db, session_id)
+        if not conversation:
+            return False
+        if conversation.user_id != user_id:
+            raise Exception("Unauthorized conversation access")
+
+        db.delete(conversation)
+        db.commit()
+        return True

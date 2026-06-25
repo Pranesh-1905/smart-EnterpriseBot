@@ -7,6 +7,7 @@ from app.agents.support_agent import run_support_agent
 from app.services.conversation_service import ConversationService
 
 from app.utils.logger import logger
+from app.utils.summarizer import summarize_history, generate_title
 
 
 class ChatbotService:
@@ -23,10 +24,11 @@ class ChatbotService:
 
             # Create new conversation if not provided
             if session_id is None:
+                title = generate_title(message)
                 conversation = ConversationService.create_conversation(
                     db=db,
                     user_id=user_id,
-                    title=message[:50] or "New Conversation",
+                    title=title,
                 )
 
                 session_id = conversation.id
@@ -81,8 +83,10 @@ class ChatbotService:
                 for msg in history[:-1]  # Exclude current message
             ]
 
+            context_summary = summarize_history(chat_history)
+
             logger.info(
-                f"Loaded {len(chat_history)} historical messages"
+                f"Generated context summary: '{context_summary}'"
             )
 
             # Route query
@@ -97,28 +101,28 @@ class ChatbotService:
                 logger.info("Routing to Security Agent")
                 response = run_security_agent(
                     user_query=message,
-                    chat_history=chat_history
+                    context_summary=context_summary
                 )
 
             elif "[FINANCE]" in detected_tag:
                 logger.info("Routing to Finance Agent")
                 response = run_finance_agent(
                     user_query=message,
-                    chat_history=chat_history
+                    context_summary=context_summary
                 )
 
             elif "[HR_POLICY]" in detected_tag:
                 logger.info("Routing to HR Agent")
                 response = run_hr_agent(
                     user_query=message,
-                    chat_history=chat_history
+                    context_summary=context_summary
                 )
 
             else:
                 logger.info("Routing to Support Agent")
                 response = run_support_agent(
                     user_query=message,
-                    chat_history=chat_history
+                    context_summary=context_summary
                 )
 
             # Save assistant response
