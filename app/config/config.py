@@ -1,6 +1,4 @@
 from pydantic_settings import BaseSettings
-
-
 class Settings(BaseSettings):
     APP_NAME: str = "Smart Enterprise Bot"
 
@@ -12,8 +10,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str
 
     GROQ_API_KEY: str
-    GROQ_MODEL_ID: str = "llama-3.1-8b-instant"
-
+    GROQ_MODEL_ID: str
+    LAST_N_MESSAGES: int
     class Config:
         env_file = ".env"
         case_sensitive = True

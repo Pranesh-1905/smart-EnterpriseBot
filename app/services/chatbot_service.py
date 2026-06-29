@@ -5,7 +5,7 @@ from app.agents.security_agent import run_security_agent
 from app.agents.support_agent import run_support_agent
 
 from app.services.conversation_service import ConversationService
-
+from app.config.config import settings
 from app.utils.logger import logger
 from app.utils.summarizer import summarize_history, generate_title
 
@@ -15,7 +15,7 @@ class ChatbotService:
     @staticmethod
     def process_message(
         db,
-        user_id: int,
+        user_id: str,
         message: str,
         session_id: str | None = None,
     ):
@@ -80,7 +80,7 @@ class ChatbotService:
                     "role": msg.role,
                     "content": msg.content
                 }
-                for msg in history[:-1]  # Exclude current message
+                for msg in history[-settings.LAST_N_MESSAGES:]  
             ]
 
             context_summary = summarize_history(chat_history)

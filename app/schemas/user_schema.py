@@ -6,14 +6,14 @@ class UserCreate(BaseModel):
     password: str
 
 class UserResponse(BaseModel):
-    id: int
+    id: str
     username: str
     email: EmailStr
 
     class Config:
         from_attributes  = True
 class ChatUserResponse(BaseModel):
-    id: int
+    id: str
     username: str
     email: str
 

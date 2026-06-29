@@ -26,6 +26,7 @@ def run_finance_agent(user_query: str, context_summary: str | None = None) -> st
         top_p=0.2,         # Controls token selection strictly for accuracy
         max_tokens=250     # Standard constraint as specified in the configuration
     )
+
     
     raw_output = completion.choices[0].message.content.strip()
     

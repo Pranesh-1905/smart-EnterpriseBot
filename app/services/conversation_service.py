@@ -9,7 +9,7 @@ class ConversationService:
     @staticmethod
     def create_conversation(
         db: Session,
-        user_id: int,
+        user_id: str,
         title: str
     ):
         conversation = Conversation(
@@ -27,7 +27,7 @@ class ConversationService:
     @staticmethod
     def get_user_conversations(
         db: Session,
-        user_id: int
+        user_id: str
     ):
         return (
             db.query(Conversation)
@@ -142,7 +142,7 @@ class ConversationService:
         db: Session,
         session_id: str,
         title: str,
-        user_id: int
+        user_id: str
     ):
         conversation = ConversationService.get_conversation(db, session_id)
         if not conversation:
@@ -160,7 +160,7 @@ class ConversationService:
     def delete_session(
         db: Session,
         session_id: str,
-        user_id: int
+        user_id: str
     ) -> bool:
         conversation = ConversationService.get_conversation(db, session_id)
         if not conversation:

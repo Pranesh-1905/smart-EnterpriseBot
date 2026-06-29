@@ -17,7 +17,7 @@ def summarize_history(chat_history: list) -> str:
             {"role": "system", "content": "You are a helpful assistant that summarizes chat history concisely."},
             {"role": "user", "content": prompt}
         ],
-        temperature=0.3,
+        temperature=0.5,
         max_tokens=150
     )
     return completion.choices[0].message.content.strip()
@@ -37,6 +37,7 @@ def generate_title(message: str) -> str:
                 {"role": "user", "content": prompt}
             ],
             temperature=0.3,
+            top_p=0.2,
             max_tokens=30
         )
         title = completion.choices[0].message.content.strip().strip('"').strip("'").strip()

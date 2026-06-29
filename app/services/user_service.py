@@ -23,7 +23,7 @@ class UserService:
         return db.query(User).filter(User.email == email).first()
 
     @staticmethod
-    def list_users(db: Session, current_user_id: int):
+    def list_users(db: Session, current_user_id: str):
         return (
             db.query(User)
             .filter(User.id != current_user_id)
